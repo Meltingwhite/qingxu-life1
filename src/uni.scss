@@ -1,0 +1,57 @@
+/**
+ * 轻序生活 - 全局主题变量
+ * 莫兰迪浅青 + 米白主色调，治愈系低饱和质感
+ */
+
+/* 主色：莫兰迪浅青 */
+$qx-primary: #6E9B8F;
+$qx-primary-light: #9DBDB3;
+$qx-primary-lighter: #C8DCD6;
+$qx-primary-soft: #E8F0ED;
+
+/* 辅助：米白 / 暖灰 */
+$qx-cream: #F7F4EE;
+$qx-bg: #F4F8F8;
+$qx-card: #FFFFFF;
+$qx-mask: rgba(110, 155, 143, 0.08);
+
+/* 文字色 */
+$qx-text: #3C4A47;
+$qx-text-secondary: #7A8B87;
+$qx-text-placeholder: #B0BFBb;
+$qx-text-inverse: #FFFFFF;
+
+/* 功能色（低饱和） */
+$qx-success: #7FB069;
+$qx-warning: #E6A87D;
+$qx-danger: #D98C7F;
+$qx-info: #8DA9C4;
+$qx-purple: #A89BC4;
+
+/* 圆角 */
+$qx-radius-sm: 12rpx;
+$qx-radius: 20rpx;
+$qx-radius-lg: 32rpx;
+$qx-radius-xl: 48rpx;
+$qx-radius-circle: 50%;
+
+/* 间距 */
+$qx-space-xs: 8rpx;
+$qx-space-sm: 16rpx;
+$qx-space: 24rpx;
+$qx-space-lg: 32rpx;
+$qx-space-xl: 48rpx;
+
+/* 字号 */
+$qx-font-xs: 22rpx;
+$qx-font-sm: 26rpx;
+$qx-font: 28rpx;
+$qx-font-md: 32rpx;
+$qx-font-lg: 36rpx;
+$qx-font-xl: 44rpx;
+$qx-font-xxl: 56rpx;
+
+/* 阴影：柔光 */
+$qx-shadow: 0 8rpx 32rpx rgba(110, 155, 143, 0.08);
+$qx-shadow-soft: 0 4rpx 16rpx rgba(110, 155, 143, 0.06);
+$qx-shadow-float: 0 12rpx 40rpx rgba(60, 74, 71, 0.12);

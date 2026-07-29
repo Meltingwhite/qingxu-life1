@@ -1,0 +1,31 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+unpackage/
+.vercel/
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# 日志/临时
+*.log
+npm-debug.log*
+yarn-error.log*
+.vercel_deploy*.txt
+vercel_*.txt
+deploy_html.txt
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# Trae 临时文件
+.trae/

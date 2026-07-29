@@ -1,0 +1,39 @@
+{
+  "name": "轻序生活",
+  "appid": "__UNI__QINGXU",
+  "description": "治愈系 AI 全场景生活管理",
+  "versionName": "1.0.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "app-plus": {
+    "usingComponents": true,
+    "nvueStyleCompiler": "uni-app",
+    "compilerVersion": 3,
+    "splashscreen": {
+      "alwaysShowBeforeRender": true,
+      "waiting": false,
+      "autoclose": true,
+      "delay": 0
+    },
+    "modules": {},
+    "distribute": {
+      "android": { "permissions": ["<uses-permission android:name=\"android.permission.INTERNET\"/>"] },
+      "ios": {},
+      "sdkConfigs": {}
+    }
+  },
+  "quickapp": {},
+  "mp-weixin": {
+    "appid": "",
+    "setting": { "urlCheck": false, "es6": true, "postcss": true, "minified": true },
+    "usingComponents": true,
+    "permission": {},
+    "optimization": { "subPackages": true }
+  },
+  "h5": {
+    "title": "轻序生活",
+    "router": { "mode": "hash", "base": "./" },
+    "devServer": { "port": 8080, "disableHostCheck": true }
+  },
+  "vueVersion": "3"
+}

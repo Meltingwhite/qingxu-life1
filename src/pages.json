@@ -1,0 +1,45 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^qx-(.*)": "@/components/qx-$1.vue"
+    }
+  },
+  "pages": [
+    { "path": "pages/home/home", "style": { "navigationBarTitleText": "轻序生活", "navigationStyle": "custom" } },
+    { "path": "pages/plan/plan", "style": { "navigationBarTitleText": "AI 规划中心", "navigationStyle": "custom" } },
+    { "path": "pages/schedule/schedule", "style": { "navigationBarTitleText": "日程待办", "navigationStyle": "custom" } },
+    { "path": "pages/sleep/sleep", "style": { "navigationBarTitleText": "作息睡眠", "navigationStyle": "custom" } },
+    { "path": "pages/account/account", "style": { "navigationBarTitleText": "极简记账", "navigationStyle": "custom" } },
+    { "path": "pages/emotion/emotion", "style": { "navigationBarTitleText": "情绪疏导", "navigationStyle": "custom" } },
+    { "path": "pages/habit/habit", "style": { "navigationBarTitleText": "习惯打卡", "navigationStyle": "custom" } },
+    { "path": "pages/diet/diet", "style": { "navigationBarTitleText": "饮食健康", "navigationStyle": "custom" } },
+    { "path": "pages/sport/sport", "style": { "navigationBarTitleText": "运动健身", "navigationStyle": "custom" } },
+    { "path": "pages/commute/commute", "style": { "navigationBarTitleText": "通勤管理", "navigationStyle": "custom" } },
+    { "path": "pages/review/review", "style": { "navigationBarTitleText": "月度复盘", "navigationStyle": "custom" } },
+    { "path": "pages/memo/memo", "style": { "navigationBarTitleText": "琐事备忘", "navigationStyle": "custom" } },
+    { "path": "pages/fragment/fragment", "style": { "navigationBarTitleText": "碎片时间", "navigationStyle": "custom" } },
+    { "path": "pages/settings/settings", "style": { "navigationBarTitleText": "个人设置", "navigationStyle": "custom" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "轻序生活",
+    "navigationBarBackgroundColor": "#F4F8F8",
+    "backgroundColor": "#F4F8F8",
+    "backgroundColorTop": "#F4F8F8",
+    "backgroundColorBottom": "#F4F8F8"
+  },
+  "tabBar": {
+    "color": "#9DB0B0",
+    "selectedColor": "#6E9B8F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/plan/plan", "text": "规划" },
+      { "pagePath": "pages/schedule/schedule", "text": "日程" },
+      { "pagePath": "pages/review/review", "text": "复盘" },
+      { "pagePath": "pages/settings/settings", "text": "我的" }
+    ]
+  }
+}
