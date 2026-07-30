@@ -15,7 +15,7 @@
 | 端覆盖 | 微信小程序 + H5 双端 |
 | 架构 | 纯前端本地缓存架构（无后端） |
 | 仓库 | https://gitee.com/meltingwhite1/qingxu-life |
-| H5 在线版 | https://qingxu-life-pk21veuud-wenby1.vercel.app |
+| H5 在线版 | https://qingxu-life.pages.dev （Cloudflare Pages，国内可直接访问，无需 VPN） |
 
 ---
 
@@ -194,9 +194,10 @@ qingxu-life/
 - overscroll-behavior: none 防抖动
 
 ### 阶段 7：云端部署
-- 部署到 Vercel 全球 CDN（H5 版本）
+- 初次部署到 Vercel（国内访问需 VPN，已弃用）
+- 迁移部署到 Cloudflare Pages（国内可直接访问，无需 VPN）
 - 代码推送到 Gitee 云端仓库
-- 配置 vercel.json（SPA 路由重写、缓存策略）
+- 使用 wrangler CLI 完成 38 个静态资源上传与 deployment 创建
 
 ---
 
@@ -209,17 +210,20 @@ qingxu-life/
 | 微信小程序构建 | ✅ 成功 |
 | 14 个页面渲染 | ✅ 正常 |
 | 数据联动核验 | ✅ 全部实现 |
-| Vercel 部署 | ✅ 在线访问 |
+| Cloudflare Pages 部署 | ✅ 在线访问（国内免 VPN） |
 | Gitee 代码同步 | ✅ 已推送 |
 
 ---
 
 ## 八、访问方式汇总
 
-### 8.1 H5 在线版（需 VPN）
+### 8.1 H5 在线版（国内可直接访问，无需 VPN）
 ```
-https://qingxu-life-pk21veuud-wenby1.vercel.app
+https://qingxu-life.pages.dev
 ```
+- 部署平台：Cloudflare Pages
+- 最新部署 ID：687ea209
+- 备用地址：https://687ea209.qingxu-life.pages.dev
 
 ### 8.2 源代码仓库
 ```
@@ -232,6 +236,15 @@ npm install          # 安装依赖
 npm run dev:h5       # H5 开发
 npm run build:h5     # H5 构建
 npm run build:mp-weixin  # 小程序构建
+```
+
+### 8.4 重新部署到 Cloudflare Pages
+```bash
+# 方式一：使用 wrangler（推荐）
+$env:CLOUDFLARE_API_TOKEN="你的Token"
+$env:CLOUDFLARE_ACCOUNT_ID="995e2ace00e7f72acb8405b79a16b45b"
+npm run build:h5
+npx wrangler pages deploy "dist\build\h5" --project-name="qingxu-life" --branch=main --commit-dirty=true
 ```
 
 ---
@@ -253,12 +266,17 @@ npm run build:mp-weixin  # 小程序构建
 2. 引用 Gitee 仓库或本项目
 3. AI 可读取项目文件，继续开发或答疑
 
+### 方式 4：直接访问 H5 在线版
+1. 手机浏览器打开 https://qingxu-life.pages.dev
+2. 国内可直接访问，无需 VPN
+3. 体验完整 13 项功能 + AI 悬浮助手
+
 ---
 
 ## 十、后续维护
 
 - **更新代码**：本地修改后 `git add . && git commit -m "描述" && git push`
-- **重新部署 H5**：`npm run build:h5` 后用 Vercel CLI 重新部署
+- **重新部署 H5**：`npm run build:h5` 后用 wrangler CLI 重新部署到 Cloudflare Pages
 - **发布小程序**：`npm run build:mp-weixin` 后用微信开发者工具上传
 
 ---

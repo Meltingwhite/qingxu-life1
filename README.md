@@ -132,6 +132,11 @@ npm run type-check
 
 ## 四、双端打包部署教程
 
+### H5 在线访问
+- **在线地址**：https://qingxu-life.pages.dev
+- **部署平台**：Cloudflare Pages（国内可直接访问，无需 VPN）
+- **最新部署 ID**：687ea209
+
 ### H5 部署
 1. 执行 `npm run build:h5`
 2. 产物位于 `dist/build/h5/`
@@ -147,6 +152,15 @@ server {
         try_files $uri $uri/ /index.html;
     }
 }
+```
+
+### 重新部署到 Cloudflare Pages
+```bash
+# Windows PowerShell
+$env:CLOUDFLARE_API_TOKEN="你的Token"
+$env:CLOUDFLARE_ACCOUNT_ID="995e2ace00e7f72acb8405b79a16b45b"
+npm run build:h5
+npx wrangler@3.99.0 pages deploy "dist\build\h5" --project-name="qingxu-life" --branch=main --commit-dirty=true
 ```
 
 ### 微信小程序部署

@@ -21,6 +21,14 @@ yarn-error.log*
 .vercel_deploy*.txt
 vercel_*.txt
 deploy_html.txt
+build_h5_final.txt
+preview_log.txt
+cf-test.html
+deploy-cf*.mjs
+test-api.mjs
+check-*.mjs
+deploy-minimal.mjs
+test-deploy/
 
 # 环境变量
 .env
