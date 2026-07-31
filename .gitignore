@@ -24,6 +24,7 @@ deploy_html.txt
 build_h5_final.txt
 preview_log.txt
 cf-test.html
+# 调试用临时部署脚本（deploy-gh.mjs 是正式脚本，需保留）
 deploy-cf*.mjs
 test-api.mjs
 check-*.mjs
