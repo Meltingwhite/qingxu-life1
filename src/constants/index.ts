@@ -171,6 +171,45 @@ export const AI_PHRASES = {
   ]
 } as const
 
+/* ============ 身份标签 ============ */
+export const IDENTITY_MAP = {
+  student: { label: '学生', icon: '📚' },
+  worker: { label: '职场上班族', icon: '💼' },
+  freelancer: { label: '自由职业', icon: '🎨' },
+  home: { label: '居家', icon: '🏠' },
+  other: { label: '其他', icon: '✨' }
+} as const
+
+/* ============ AI 对话语气 ============ */
+export const AI_TONE_MAP = {
+  gentle: { label: '温柔治愈', desc: '像朋友一样轻声细语，给你温暖的陪伴' },
+  concise: { label: '简洁高效', desc: '直击要点，不废话，高效解决' },
+  humorous: { label: '轻松幽默', desc: '带点小幽默，让生活多一点乐趣' }
+} as const
+
+/* ============ 核心生活目标 ============ */
+export const CORE_GOAL_MAP = {
+  lose_weight: { label: '减脂塑形', icon: '🔥' },
+  build_muscle: { label: '增肌健体', icon: '💪' },
+  improve_sleep: { label: '改善睡眠', icon: '🌙' },
+  reduce_stress: { label: '缓解压力', icon: '🌿' },
+  better_diet: { label: '健康饮食', icon: '🥗' },
+  regular_routine: { label: '规律作息', icon: '⏰' },
+  time_management: { label: '时间管理', icon: '📋' },
+  save_money: { label: '合理消费', icon: '💰' },
+  mood_balance: { label: '情绪平衡', icon: '💫' },
+  habit_formation: { label: '习惯养成', icon: '🌱' },
+  fitness: { label: '提升体能', icon: '🏃' },
+  self_growth: { label: '自我成长', icon: '📖' }
+} as const
+
+/* ============ 数据报告周期 ============ */
+export const REPORT_CYCLE_MAP = {
+  daily: { label: '每日', icon: '📅' },
+  weekly: { label: '每周', icon: '🗓️' },
+  monthly: { label: '每月', icon: '📊' }
+} as const
+
 /* ============ 存储 Key ============ */
 export const STORAGE_KEYS = {
   SCHEDULE: 'qx_schedule',
@@ -193,7 +232,9 @@ export const STORAGE_KEYS = {
   REMINDER: 'qx_reminder',
   AI_CHAT: 'qx_ai_chat',
   PROFILE: 'qx_profile',
-  INIT_FLAG: 'qx_init_flag'
+  INIT_FLAG: 'qx_init_flag',
+  LIFE_PLAN: 'qx_life_plan',
+  ONBOARDED: 'qx_onboarded'
 } as const
 
 /* ============ 事件总线事件名 ============ */
@@ -215,5 +256,6 @@ export const EVENTS = {
   REMINDER_FIRE: 'reminder:fire',
   AI_ACTION: 'ai:action',
   PROFILE_CHANGE: 'profile:change',
+  PLAN_CHANGE: 'plan:change',
   HOME_REFRESH: 'home:refresh'
 } as const

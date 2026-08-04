@@ -429,6 +429,21 @@ export interface AIIntent {
 
 /* ============ 用户设置 ============ */
 
+/** 身份标签 */
+export type IdentityTag = 'student' | 'worker' | 'freelancer' | 'home' | 'other'
+
+/** AI 对话语气风格 */
+export type AITone = 'gentle' | 'concise' | 'humorous'
+
+/** 数据报告周期 */
+export type ReportCycle = 'daily' | 'weekly' | 'monthly'
+
+/** 用户核心生活目标选项 */
+export type CoreGoal =
+  | 'lose_weight' | 'build_muscle' | 'improve_sleep' | 'reduce_stress'
+  | 'better_diet' | 'regular_routine' | 'time_management' | 'save_money'
+  | 'mood_balance' | 'habit_formation' | 'fitness' | 'self_growth'
+
 export interface UserProfile {
   nickname: string
   avatar: string
@@ -442,6 +457,88 @@ export interface UserProfile {
   commuteRemind: boolean
   /** 主题 */
   theme: 'morandi' | 'warm'
+  createdAt: Ts
+
+  /* ===== 首次引导填写扩展字段 ===== */
+  /** 常住城市 */
+  city?: string
+  /** 身高 cm */
+  height?: number
+  /** 体重 kg */
+  weight?: number
+  /** 身份标签 */
+  identityTag?: IdentityTag
+  /** 日常起床时间 */
+  wakeTime?: TimeStr
+  /** 日常入睡时间 */
+  sleepTime?: TimeStr
+  /** 每周休息天数 */
+  restDaysPerWeek?: number
+  /** 通勤方式 */
+  commuteMode?: CommuteMode
+  /** 核心生活目标（最多 3 项） */
+  coreGoals?: CoreGoal[]
+  /** 自定义补充目标 */
+  customGoal?: string
+  /** 过敏信息 */
+  allergies?: string
+  /** 饮食禁忌 */
+  dietRestrictions?: string
+  /** 身体困扰 */
+  bodyIssues?: string
+  /** 运动喜好 */
+  sportPreference?: string
+  /** 每周可运动时长（分钟） */
+  weeklySportMinutes?: number
+  /** 口味偏好 */
+  tastePreference?: string
+  /** 预算（月度，元） */
+  budget?: number
+  /** 个人爱好 */
+  hobbies?: string
+  /** AI 对话语气风格 */
+  aiTone?: AITone
+  /** 消息推送设置 */
+  pushNotification?: boolean
+  /** 数据报告周期 */
+  reportCycle?: ReportCycle
+  /** 是否已完成引导填写 */
+  onboarded?: boolean
+}
+
+/* ============ 专属生活规划方案 ============ */
+
+/** 规划方案板块 */
+export interface PlanSection {
+  title: string
+  icon: string
+  content: string
+}
+
+/** 7 天行动计划单日 */
+export interface PlanDay {
+  day: number
+  title: string
+  tasks: string[]
+}
+
+/** 完整专属规划方案 */
+export interface LifePlan {
+  id: string
+  /** 关联用户昵称 */
+  nickname: string
+  /** BMI 值 */
+  bmi: number
+  /** BMI 解读 */
+  bmiLabel: string
+  /** 五大板块 */
+  sections: PlanSection[]
+  /** 7 天行动计划 */
+  actionPlan: PlanDay[]
+  /** 结尾提示 */
+  closingNote: string
+  /** 生成时间 */
+  generatedAt: Ts
   createdAt: Ts
 }
 

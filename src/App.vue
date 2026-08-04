@@ -2,11 +2,20 @@
 import { onLaunch, onShow, onHide } from '@dcloudio/uni-app'
 import { initStore } from '@/store/init'
 import { reminderService } from '@/service/reminder'
+import { profileStore } from '@/store/repositories'
 
 onLaunch(() => {
   // 应用启动：初始化本地存储、监听同步、提醒服务
   initStore()
   reminderService.start()
+
+  // 首次登录引导检测
+  if (!profileStore.isOnboarded()) {
+    // 延迟跳转，确保首页已加载
+    setTimeout(() => {
+      uni.redirectTo({ url: '/pages/onboarding/onboarding' })
+    }, 100)
+  }
 })
 
 onShow(() => {
