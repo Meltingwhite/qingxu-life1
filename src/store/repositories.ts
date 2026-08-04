@@ -31,7 +31,7 @@ export const aiChatRepo = new BaseRepository<AIChatMessage>(STORAGE_KEYS.AI_CHAT
 
 /* ===== 单值存储（非列表） ===== */
 import { storage } from '@/utils/storage'
-import type { DietTarget as DT, UserProfile } from '@/types'
+import type { DietTarget as DT, UserProfile, LifePlan } from '@/types'
 
 export const dietTargetStore = {
   get(): DT | null { return storage.get<DT | null>(STORAGE_KEYS.DIET_TARGET, null) },
@@ -41,7 +41,7 @@ export const dietTargetStore = {
 export const profileStore = {
   get(): UserProfile {
     return storage.get<UserProfile>(STORAGE_KEYS.PROFILE, {
-      nickname: '轻序旅人',
+      nickname: '青序旅人',
       avatar: '',
       dailyPointTarget: 30,
       lateSleepWarn: true,
@@ -56,7 +56,20 @@ export const profileStore = {
     const next = { ...cur, ...patch }
     this.set(next)
     return next
+  },
+  isOnboarded(): boolean {
+    return storage.get<boolean>(STORAGE_KEYS.ONBOARDED, false)
+  },
+  setOnboarded(v: boolean): void {
+    storage.set(STORAGE_KEYS.ONBOARDED, v)
   }
+}
+
+/** 专属生活规划方案存储 */
+export const planStore = {
+  get(): LifePlan | null { return storage.get<LifePlan | null>(STORAGE_KEYS.LIFE_PLAN, null) },
+  set(p: LifePlan): void { storage.set(STORAGE_KEYS.LIFE_PLAN, p); bus.emit(EVENTS.PLAN_CHANGE) },
+  clear(): void { storage.remove(STORAGE_KEYS.LIFE_PLAN); bus.emit(EVENTS.PLAN_CHANGE) }
 }
 
 import { bus } from '@/utils/bus'

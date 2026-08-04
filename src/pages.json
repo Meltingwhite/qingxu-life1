@@ -6,7 +6,9 @@
     }
   },
   "pages": [
-    { "path": "pages/home/home", "style": { "navigationBarTitleText": "轻序生活", "navigationStyle": "custom" } },
+    { "path": "pages/home/home", "style": { "navigationBarTitleText": "青序之旅", "navigationStyle": "custom" } },
+    { "path": "pages/onboarding/onboarding", "style": { "navigationBarTitleText": "首次登录", "navigationStyle": "custom" } },
+    { "path": "pages/plan-result/plan-result", "style": { "navigationBarTitleText": "专属规划方案", "navigationStyle": "custom" } },
     { "path": "pages/plan/plan", "style": { "navigationBarTitleText": "AI 规划中心", "navigationStyle": "custom" } },
     { "path": "pages/schedule/schedule", "style": { "navigationBarTitleText": "日程待办", "navigationStyle": "custom" } },
     { "path": "pages/sleep/sleep", "style": { "navigationBarTitleText": "作息睡眠", "navigationStyle": "custom" } },
@@ -23,7 +25,7 @@
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "轻序生活",
+    "navigationBarTitleText": "青序之旅",
     "navigationBarBackgroundColor": "#F4F8F8",
     "backgroundColor": "#F4F8F8",
     "backgroundColorTop": "#F4F8F8",

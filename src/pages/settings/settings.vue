@@ -7,10 +7,23 @@
         <view class="profile-card__avatar" @tap="editNickname">{{ profile.nickname.slice(0, 1) }}</view>
         <view class="profile-card__info">
           <view class="profile-card__name" @tap="editNickname">{{ profile.nickname }} ›</view>
-          <view class="profile-card__sub">轻序生活 · 第 {{ daysSince }} 天</view>
+          <view class="profile-card__sub">青序之旅 · 第 {{ daysSince }} 天</view>
           <view class="profile-card__points">累计积分 {{ totalPoints }}</view>
         </view>
       </view>
+
+      <!-- 专属方案入口 -->
+      <qx-card title="专属生活规划方案" icon="🌿" tap @tap="goPlan">
+        <template #extra>
+          <text class="plan-extra">查看 ›</text>
+        </template>
+        <view class="plan-summary" v-if="hasPlan">
+          <text class="plan-summary__txt">BMI {{ planBmi }} · {{ planDate }}</text>
+        </view>
+        <view class="plan-summary" v-else>
+          <text class="plan-summary__txt">尚未生成，点击前往填写</text>
+        </view>
+      </qx-card>
 
       <!-- 今日积分目标 -->
       <qx-card title="每日积分目标" icon="🎯">
@@ -66,7 +79,7 @@
       </qx-card>
 
       <!-- 关于 -->
-      <qx-card title="关于轻序生活" icon="🌿">
+      <qx-card title="关于青序之旅" icon="🌿">
         <view class="about-row"><text>版本</text><text class="about-row__val">v1.0.0</text></view>
         <view class="about-row"><text>定位</text><text class="about-row__val">治愈系 AI 生活管理</text></view>
         <view class="about-row"><text>架构</text><text class="about-row__val">纯前端本地缓存</text></view>
@@ -74,16 +87,16 @@
         <view class="about-slogan">慢慢来，比较快 🌿</view>
       </qx-card>
 
-      <view class="footer">轻序生活 · 让生活回归从容</view>
+      <view class="footer">青序之旅 · 让生活回归从容</view>
     </view>
     <qx-ai-fab />
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
-import { profileStore } from '@/store/repositories'
+import { profileStore, planStore } from '@/store/repositories'
 import { todayPoints, rangePoints } from '@/algorithms/habit'
 import { storage } from '@/utils/storage'
 import { STORAGE_KEYS } from '@/constants'
@@ -94,9 +107,27 @@ const profile = ref(profileStore.get())
 const todayPoint = ref(0)
 const totalPoints = ref(0)
 const daysSince = ref(1)
+const plan = ref(planStore.get())
+
+const hasPlan = computed(() => !!plan.value)
+const planBmi = computed(() => plan.value?.bmi || 0)
+const planDate = computed(() => {
+  if (!plan.value) return ''
+  const d = new Date(plan.value.generatedAt)
+  return `${d.getMonth() + 1}月${d.getDate()}日`
+})
+
+const goPlan = () => {
+  if (hasPlan.value) {
+    uni.navigateTo({ url: '/pages/plan-result/plan-result' })
+  } else {
+    uni.navigateTo({ url: '/pages/onboarding/onboarding' })
+  }
+}
 
 const refresh = () => {
   profile.value = profileStore.get()
+  plan.value = planStore.get()
   todayPoint.value = todayPoints()
   // 累计积分：取近 365 天
   totalPoints.value = rangePoints(formatDate(Date.now() - 365 * 86400000), formatDate())
@@ -240,6 +271,9 @@ const clearAll = () => {
   &__val { color: #7A8B87; }
 }
 .about-slogan { text-align: center; font-size: 26rpx; color: #6E9B8F; margin-top: 24rpx; padding: 16rpx; background: #E8F0ED; border-radius: 16rpx; }
+
+.plan-extra { font-size: 24rpx; color: #6E9B8F; }
+.plan-summary { padding: 4rpx 0; &__txt { font-size: 26rpx; color: #7A8B87; } }
 
 .footer { text-align: center; font-size: 22rpx; color: #B0BFBB; padding: 40rpx 0; }
 </style>

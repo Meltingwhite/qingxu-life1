@@ -129,7 +129,7 @@
         </view>
       </qx-card>
 
-      <view class="home-footer">轻序生活 · 慢慢来，比较快 🌿</view>
+      <view class="home-footer">青序之旅 · 慢慢来，比较快 🌿</view>
     </view>
 
     <!-- 全局 AI 助手 -->
@@ -155,6 +155,13 @@ try { statusBarHeight.value = uni.getSystemInfoSync().statusBarHeight || 20 } ca
 
 const profile = ref(profileStore.get())
 const today = formatDate()
+
+/** 首次登录引导检测 */
+const checkOnboarding = () => {
+  if (!profileStore.isOnboarded()) {
+    uni.redirectTo({ url: '/pages/onboarding/onboarding' })
+  }
+}
 
 const todayPoint = ref(0)
 const scheduleDone = ref(0)
@@ -216,6 +223,7 @@ const refresh = () => {
 }
 
 onMounted(() => {
+  checkOnboarding()
   refresh()
   bus.on(EVENTS.HOME_REFRESH, refresh)
   bus.on(EVENTS.SCHEDULE_CHANGE, refresh)
@@ -224,7 +232,7 @@ onMounted(() => {
   bus.on(EVENTS.SPORT_CHANGE, refresh)
 })
 
-onShow(() => { refresh() })
+onShow(() => { checkOnboarding(); refresh() })
 
 const go = (url: string) => {
   if (['/pages/home/home', '/pages/plan/plan', '/pages/schedule/schedule', '/pages/review/review', '/pages/settings/settings'].includes(url)) {
